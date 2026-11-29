@@ -1,4 +1,4 @@
-<a href="https://crawlcove.com/download?utm_source=github&utm_medium=readme&utm_campaign=seo-audit-action"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/seo-audit-action.svg" width="1200" alt="seo-audit-action: Crawl a staging or preview URL on every pull request. Fails the check on broken links, missing titles, noindex and redirect chains, with the details as a PR comment." /></a>
+<a href="https://crawlcove.com/download?utm_source=github&utm_medium=referral&utm_campaign=seo-audit-action"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/seo-audit-action.svg" width="1200" alt="seo-audit-action: Crawl a staging or preview URL on every pull request. Fails the check on broken links, missing titles, noindex and redirect chains, with the details as a PR comment." /></a>
 
 # seo-audit-action
 
@@ -54,7 +54,7 @@ That crawls up to 100 pages, fails the check on the first broken link, missing t
 >
 > </details>
 >
-> See every page, every finding and the fixes ranked in [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=seo-audit-action). Crawled by [seo-crawler-cli](https://github.com/CrawlCove/seo-crawler-cli).
+> See every page, every finding and the fixes ranked in [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=seo-audit-action). Crawled by [seo-crawler-cli](https://github.com/CrawlCove/seo-crawler-cli).
 
 The PR comment needs `permissions: pull-requests: write` on the job; everything else works with the default token. See [`examples/`](examples/) for a Vercel/Netlify preview trigger, a Next.js build crawled inside the job, and a scheduled WordPress staging crawl.
 
@@ -93,9 +93,9 @@ The action installs [seo-crawler-cli](https://github.com/CrawlCove/seo-crawler-c
 
 ## Works with CrawlCove
 
-This action is the CI half of [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=seo-audit-action), the desktop SEO crawler. The action catches regressions before they merge; the desktop app gives you the full site audit: every page, every finding, fixes ranked by impact, history over time and Search Console data alongside. Open the same URL there when a check fails and you want the whole picture.
+This action is the CI half of [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=seo-audit-action), the desktop SEO crawler. The action catches regressions before they merge; the desktop app gives you the full site audit: every page, every finding, fixes ranked by impact, history over time and Search Console data alongside. Open the same URL there when a check fails and you want the whole picture.
 
-This repo has its own page on crawlcove.com: [Crawl Cove Action](https://crawlcove.com/open-source/crawlcove-action?utm_source=github&utm_medium=seo-audit-action), with the guide to SEO checks in GitHub Actions at [https://crawlcove.com/blog/seo-github-action](https://crawlcove.com/blog/seo-github-action?utm_source=github&utm_medium=seo-audit-action).
+This repo has its own page on crawlcove.com: [Crawl Cove Action](https://crawlcove.com/open-source/crawlcove-action?utm_source=github&utm_medium=referral&utm_campaign=seo-audit-action), with the guide to SEO checks in GitHub Actions at [https://crawlcove.com/blog/seo-github-action](https://crawlcove.com/blog/seo-github-action?utm_source=github&utm_medium=referral&utm_campaign=seo-audit-action).
 
 ## Related tools
 
