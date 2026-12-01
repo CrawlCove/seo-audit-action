@@ -1,9 +1,14 @@
-# Crawl the preview deployment of every pull request (Vercel, Netlify, Cloudflare
-# Pages…) once it is up, and fail the check on SEO regressions.
+# Crawl the preview deployment of every pull request once it is up, and fail
+# the check on SEO regressions.
 #
-# Preview URLs arrive via a deployment_status event from the hosting provider's
-# GitHub integration — no secrets needed. Swap `deployment_status` for a
-# `workflow_run`/`repository_dispatch` trigger if your host works differently.
+# Preview URLs arrive via a deployment_status event, which Vercel's GitHub
+# integration sends with no secrets needed. Netlify and Cloudflare Pages do not
+# document sending deployment_status, so on those hosts use a workflow_run or
+# repository_dispatch trigger that passes the preview URL instead.
+#
+# On this trigger there is no pull request in the event, so the action posts no
+# PR comment: the result shows as the check's pass or fail and in the job
+# summary. That is why the job only needs read access.
 name: SEO crawl (preview)
 
 on:
@@ -11,7 +16,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write   # for the summary comment
 
 jobs:
   crawl:

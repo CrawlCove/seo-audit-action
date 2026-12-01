@@ -56,7 +56,7 @@ That crawls up to 100 pages, fails the check on the first broken link, missing t
 >
 > See every page, every finding and the fixes ranked in [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=seo-audit-action). Crawled by [seo-crawler-cli](https://github.com/CrawlCove/seo-crawler-cli).
 
-The PR comment needs `permissions: pull-requests: write` on the job; everything else works with the default token. See [`examples/`](examples/) for a Vercel/Netlify preview trigger, a Next.js build crawled inside the job, and a scheduled WordPress staging crawl.
+The PR comment needs `permissions: pull-requests: write` on the job; everything else works with the default token. See [`examples/`](examples/) for a Vercel preview trigger (check and job summary only, no PR comment), a Next.js build crawled inside the job, and a scheduled WordPress staging crawl.
 
 ## Inputs
 
