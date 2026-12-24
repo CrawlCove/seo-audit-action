@@ -53,6 +53,7 @@ test('a failed crawl lists each dead link once, with the status it got, and the 
     [
       page({ brokenInternalLinks: ['https://acme.test/missing'] }),
       page({ url: 'https://acme.test/missing', finalUrl: 'https://acme.test/missing', statusCode: 404, title: null, titleLength: null, indexable: false, robotsMeta: 'noindex' }),
+      page({ url: 'https://acme.test/brochure.pdf', finalUrl: 'https://acme.test/brochure.pdf', title: null, titleLength: null, h1Count: null, indexable: false }),
       page({ url: 'https://acme.test/notitle', finalUrl: 'https://acme.test/notitle', title: null, titleLength: null })
     ],
     { summary: { brokenLinks: 1, missingTitles: 1, noindex: 0, redirectChains: 0 } }

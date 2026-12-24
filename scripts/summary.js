@@ -60,7 +60,8 @@ function renderSummary({ report, exitCode, url, failOn, threshold, stderr }) {
   // Lists follow crawlcove-cli 1.2.0's counting, so each list's length matches its row:
   // a dead link is listed once on the page that links to it (with the status it got),
   // a failed page only on its own when nothing crawled links to it, and titles and
-  // noindex only for pages that answered 2xx.
+  // noindex only for pages that answered 2xx. Since 1.2.3 a linked PDF, image or feed
+  // (h1Count is null) has no title to miss.
   const failure = new Map(
     report.pages
       .filter((p) => p.fetchError !== null || (p.statusCode !== null && p.statusCode >= 400))
@@ -76,7 +77,7 @@ function renderSummary({ report, exitCode, url, failOn, threshold, stderr }) {
   }
   const brokenPages = [...failure].filter(([u]) => !linked.has(u)).map(([u, why]) => `\`${u}\` (${why})`)
   const ok = (p) => p.statusCode !== null && p.statusCode >= 200 && p.statusCode < 300
-  const missingTitles = report.pages.filter((p) => ok(p) && (!p.title || p.title.trim() === '')).map((p) => `\`${p.url}\``)
+  const missingTitles = report.pages.filter((p) => ok(p) && p.h1Count !== null && (!p.title || p.title.trim() === '')).map((p) => `\`${p.url}\``)
   const noindex = report.pages
     .filter((p) => ok(p) && p.robotsMeta !== null && /noindex/.test(p.robotsMeta))
     .map((p) => `\`${p.url}\`: \`${p.robotsMeta}\``)
