@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.1 (2026-12-24)
+
+- Runs seo-crawler-cli v1.2.3 by default. A link to a PDF or image on a host that
+  closes its connections no longer ends the crawl with an error, and older page
+  encodings are read correctly.
+- Missing titles counts HTML pages only. Every linked PDF, image and feed used to
+  add one, which could fail the check on a site with no missing titles. If you set
+  `threshold` to allow for that, you can lower it.
+
 ## 1.1.0 (2026-11-20)
 
 - Runs seo-crawler-cli v1.2.0 by default, which counts each dead link once
