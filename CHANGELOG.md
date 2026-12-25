@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.3 (2026-12-25)
+
+- Runs seo-crawler-cli v1.2.5 by default. CSV output guards a formula that sits
+  behind a space, as well as one at the start of a cell.
+
 ## 1.1.2 (2026-12-25)
 
 - Runs seo-crawler-cli v1.2.4 by default. On a site with a `<base href>` tag,
