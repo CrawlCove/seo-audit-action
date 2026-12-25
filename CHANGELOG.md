@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2 (2026-12-25)
+
+- Runs seo-crawler-cli v1.2.4 by default. On a site with a `<base href>` tag,
+  good relative links on inner pages are no longer reported as broken.
+
 ## 1.1.1 (2026-12-24)
 
 - Runs seo-crawler-cli v1.2.3 by default. A link to a PDF or image on a host that
