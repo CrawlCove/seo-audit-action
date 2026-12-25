@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.4 (2026-12-25)
+
+- Runs seo-crawler-cli v1.2.6 by default. A preview URL that cannot be reached is
+  reported as that, with the reason, instead of "robots.txt disallows". `url` can
+  be given without `https://`.
+
 ## 1.1.3 (2026-12-25)
 
 - Runs seo-crawler-cli v1.2.5 by default. CSV output guards a formula that sits

@@ -71,7 +71,7 @@ The PR comment needs `permissions: pull-requests: write` on the job; everything 
 | `timeout` | `15000` | Per-request timeout, ms. |
 | `comment` | `true` | Post and update the PR comment (pull_request events only). |
 | `github-token` | `${{ github.token }}` | Token for the comment. |
-| `cli-version` | `v1.2.5` | Git ref of [seo-crawler-cli](https://github.com/CrawlCove/seo-crawler-cli) to install. |
+| `cli-version` | `v1.2.6` | Git ref of [seo-crawler-cli](https://github.com/CrawlCove/seo-crawler-cli) to install. |
 
 ## Outputs
 
