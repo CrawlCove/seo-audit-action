@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.5 (2026-12-26)
+
+- Runs seo-crawler-cli v1.2.7 by default. A `url` that redirects to the same site
+  under another spelling (`https://example.com` to `https://www.example.com`) is
+  crawled there. It used to check one page and pass.
+- A `url` that redirects to another site, such as the login page of a protected
+  preview, is no longer shown as passed: the summary and the comment say that the
+  site was not crawled, and where the address went. The exit code is unchanged.
+
 ## 1.1.4 (2026-12-25)
 
 - Runs seo-crawler-cli v1.2.6 by default. A preview URL that cannot be reached is
