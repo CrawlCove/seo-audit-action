@@ -116,3 +116,20 @@ test('a missing report renders the could-not-run state with the CLI stderr', () 
   assert.match(md, /exit code 2/)
   assert.match(md, /robots.txt disallows/)
 })
+
+test('a noindex is listed with the place it was found, and a preview host\'s own header is explained instead', () => {
+  const render = (pages, extra) => renderSummary({ report: report(pages, extra), exitCode: 0, url: 'https://acme.test/', failOn: ALL, threshold: '1', stderr: '' })
+  const mixed = render([
+    page({}),
+    page({ url: 'https://acme.test/a', googlebotMeta: 'noindex', indexable: false }),
+    page({ url: 'https://acme.test/b', xRobotsTag: 'none', indexable: false }),
+    page({ url: 'https://acme.test/c', xRobotsTag: 'otherbot: noindex' }),
+    page({ url: 'https://acme.test/d', robotsMeta: 'max-image-preview: none' })
+  ])
+  assert.match(mixed, /acme\.test\/a`: googlebot tag `noindex`/)
+  assert.match(mixed, /acme\.test\/b`: X-Robots-Tag header `none`/)
+  assert.doesNotMatch(mixed, /acme\.test\/[cd]`/)
+  const preview = render([page({ xRobotsTag: 'noindex', indexable: false })], { noindexHeaderEverywhere: true })
+  assert.match(preview, /normal on a preview address/)
+  assert.doesNotMatch(preview, /Noindex pages \(1\)/)
+})
