@@ -48,6 +48,14 @@ test('a clean crawl renders as passed with every count zero and no details block
   assert.match(md, /utm_source=github&utm_medium=referral&utm_campaign=seo-audit-action/)
 })
 
+test('a preview that redirects to a login page elsewhere is not shown as passed, and its token stays out', () => {
+  const r = report([page({ finalUrl: 'https://login.test/sso?nonce=secret' })], { redirectedOffSite: 'https://login.test/sso?nonce=secret' })
+  const md = renderSummary({ report: r, exitCode: 0, url: 'https://acme.test/', failOn: ALL, threshold: '1', stderr: '' })
+  assert.match(md, /^## CrawlCove SEO crawl: ⚠️ the site was not crawled/)
+  assert.match(md, /redirects to another site, `https:\/\/login.test\/sso`, so only that one page was checked/)
+  assert.doesNotMatch(md, /secret|passed/)
+})
+
 test('a failed crawl lists each dead link once, with the status it got, and the gated total', () => {
   const r = report(
     [

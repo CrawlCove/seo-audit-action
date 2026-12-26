@@ -38,7 +38,10 @@ function renderSummary({ report, exitCode, url, failOn, threshold, stderr }) {
   }
 
   const s = report.summary
-  const status = exitCode === 0 ? '✅ passed' : exitCode === 1 ? '❌ failed' : '⚠️ could not run'
+  // Since crawlcove-cli 1.2.7: a protected preview sends the crawler to a login page on
+  // another site. That is one page checked, so it must not read as a clean site.
+  const offSite = report.redirectedOffSite ? withoutQuery(report.redirectedOffSite) : null
+  const status = exitCode === 0 ? (offSite ? '⚠️ the site was not crawled' : '✅ passed') : exitCode === 1 ? '❌ failed' : '⚠️ could not run'
   lines.push(`## CrawlCove SEO crawl: ${status}`)
   lines.push('')
   lines.push(
@@ -49,6 +52,13 @@ function renderSummary({ report, exitCode, url, failOn, threshold, stderr }) {
         ? ` The gated checks total **${gatedTotal(s, gating)}**, threshold ${threshold}.`
         : '')
   )
+  if (offSite) {
+    lines.push('')
+    lines.push(
+      `\`${report.seedUrl}\` redirects to another site, \`${offSite}\`, so only that one page was checked. ` +
+        'If this is a login page, give the action an address that opens without signing in.'
+    )
+  }
   lines.push('')
   lines.push('| Check | Count | Fails the build |')
   lines.push('|---|---:|:---:|')
@@ -127,6 +137,11 @@ function details(title, items, skipCountInTitle = false) {
   if (items.length > shown.length) out.push(`- …and ${items.length - shown.length} more in the JSON report`)
   out.push('', '</details>')
   return out
+}
+
+/** Login redirects carry one-time tokens in the query, and this text can end up in a public comment. */
+function withoutQuery(url) {
+  return url.replace(/[?#].*$/s, '')
 }
 
 function footer() {

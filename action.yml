@@ -35,7 +35,7 @@ inputs:
     default: ${{ github.token }}
   cli-version:
     description: 'Git ref of CrawlCove/seo-crawler-cli to install (tag, branch, or sha).'
-    default: 'v1.2.6'
+    default: 'v1.2.7'
 
 outputs:
   exit-code:
