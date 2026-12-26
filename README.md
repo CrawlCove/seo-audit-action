@@ -71,7 +71,7 @@ The PR comment needs `permissions: pull-requests: write` on the job; everything 
 | `timeout` | `15000` | Per-request timeout, ms. |
 | `comment` | `true` | Post and update the PR comment (pull_request events only). |
 | `github-token` | `${{ github.token }}` | Token for the comment. |
-| `cli-version` | `v1.2.7` | Git ref of [seo-crawler-cli](https://github.com/CrawlCove/seo-crawler-cli) to install. |
+| `cli-version` | `v1.2.8` | Git ref of [seo-crawler-cli](https://github.com/CrawlCove/seo-crawler-cli) to install. |
 
 ## Outputs
 
@@ -81,7 +81,7 @@ The PR comment needs `permissions: pull-requests: write` on the job; everything 
 | `pages` | Pages crawled. |
 | `broken-links` | Broken internal links, each counted once: a link to a 4xx/5xx/unreachable page, or a failed page that nothing links to. |
 | `missing-titles` | Pages that answered 2xx with no `<title>`. |
-| `noindex` | Pages that answered 2xx with a robots `noindex` meta tag. |
+| `noindex` | Pages that answered 2xx and say `noindex` in a `robots` or `googlebot` meta tag or the `X-Robots-Tag` header. A header that every page sends, as Vercel and Netlify previews do, is reported and not counted. |
 | `redirect-chains` | URLs that went through 2 or more redirects (a single redirect is normal and not flagged). |
 | `report-path` | Path to the full JSON report, one object per page, with field names shared with [crawlcove-export-spec](https://github.com/CrawlCove/seo-crawl-export-spec). Upload it with `actions/upload-artifact` to keep it. |
 

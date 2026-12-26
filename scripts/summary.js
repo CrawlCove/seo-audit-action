@@ -59,6 +59,13 @@ function renderSummary({ report, exitCode, url, failOn, threshold, stderr }) {
         'If this is a login page, give the action an address that opens without signing in.'
     )
   }
+  if (report.noindexHeaderEverywhere) {
+    lines.push('')
+    lines.push(
+      'Every page sends the header `X-Robots-Tag: noindex`. That is normal on a preview address and is not counted. ' +
+        'On a live site it keeps every page out of Google.'
+    )
+  }
   lines.push('')
   lines.push('| Check | Count | Fails the build |')
   lines.push('|---|---:|:---:|')
@@ -88,9 +95,17 @@ function renderSummary({ report, exitCode, url, failOn, threshold, stderr }) {
   const brokenPages = [...failure].filter(([u]) => !linked.has(u)).map(([u, why]) => `\`${u}\` (${why})`)
   const ok = (p) => p.statusCode !== null && p.statusCode >= 200 && p.statusCode < 300
   const missingTitles = report.pages.filter((p) => ok(p) && p.h1Count !== null && (!p.title || p.title.trim() === '')).map((p) => `\`${p.url}\``)
+  // Since 1.2.8 a googlebot tag and the X-Robots-Tag header count too, except a header
+  // that every page sends (a preview host's own).
+  const says = (v) => /(^|[\s,:])(noindex|none)\b/i.test((v ?? '').replace(/max-[a-z-]+\s*:\s*[^\s,]+/gi, ''))
+  const why = (p) => [
+    says(p.robotsMeta) && `\`${p.robotsMeta}\``,
+    says(p.googlebotMeta) && `googlebot tag \`${p.googlebotMeta}\``,
+    !report.noindexHeaderEverywhere && p.h1Count !== null && p.indexable === false && says(p.xRobotsTag) && `X-Robots-Tag header \`${p.xRobotsTag}\``
+  ].filter(Boolean)
   const noindex = report.pages
-    .filter((p) => ok(p) && p.robotsMeta !== null && /noindex/.test(p.robotsMeta))
-    .map((p) => `\`${p.url}\`: \`${p.robotsMeta}\``)
+    .filter((p) => ok(p) && why(p).length > 0)
+    .map((p) => `\`${p.url}\`: ${why(p).join(', ')}`)
   const chains = report.pages
     .filter((p) => p.redirectHops >= 2)
     .map((p) => `\`${p.url}\` → \`${p.finalUrl}\` (${p.redirectHops} hops)`)

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.6 (2026-12-26)
+
+- Runs seo-crawler-cli v1.2.8 by default. A `noindex` in a second `robots` tag, a
+  `googlebot` tag or the `X-Robots-Tag` header is counted and listed with the place
+  it was found. Before, such a page passed.
+- Vercel and Netlify send the noindex header on every preview page. The summary says
+  so and does not count it, so a check on a preview still passes.
+
 ## 1.1.5 (2026-12-26)
 
 - Runs seo-crawler-cli v1.2.7 by default. A `url` that redirects to the same site
