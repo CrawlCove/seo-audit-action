@@ -133,3 +133,16 @@ test('a noindex is listed with the place it was found, and a preview host\'s own
   assert.match(preview, /normal on a preview address/)
   assert.doesNotMatch(preview, /Noindex pages \(1\)/)
 })
+
+test('pages that refuse the crawler are listed on their own, and a refused start says nothing was checked', () => {
+  const start = page({})
+  const locked = page({ url: 'https://acme.test/members', statusCode: 403, title: null, h1Count: null, indexable: false })
+  const some = renderSummary({ report: report([start, locked], { refused: [locked.url] }), exitCode: 0, url: 'x', failOn: ALL, threshold: '1', stderr: '' })
+  assert.match(some, /✅ passed/)
+  assert.match(some, /Refused the crawler, so not checked \(1\)/)
+  assert.doesNotMatch(some, /HTTP 403/)
+  const none = renderSummary({ report: report([{ ...start, statusCode: 403 }], { refused: [start.url], seedUrl: start.url }), exitCode: 1, url: 'x', failOn: ALL, threshold: '1', stderr: '' })
+  assert.match(none, /❌ failed, the site refused the crawler/)
+  assert.match(none, /nothing was checked/)
+  assert.doesNotMatch(none, /gated checks total/)
+})
