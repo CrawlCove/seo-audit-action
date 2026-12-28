@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.7 (2026-12-28)
+
+- Runs seo-crawler-cli v1.2.9 by default. Sites that cannot read `accept-language: *`
+  answered 404 on every page, and the check failed on links that work.
+- A page that gives no answer is asked once more before links to it count as broken.
+- A page that refuses the crawler (401, 403, 418 or 429) is no longer a broken link.
+
 ## 1.1.6 (2026-12-26)
 
 - Runs seo-crawler-cli v1.2.8 by default. A `noindex` in a second `robots` tag, a
