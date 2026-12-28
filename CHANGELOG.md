@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.8 (2026-12-28)
+
+- Runs seo-crawler-cli v1.2.10 by default. A preview whose address redirects to its own login page is no
+  longer shown as "✅ passed": the summary says a sign-in page was checked, not the site. The exit code is unchanged.
+
 ## 1.1.7 (2026-12-28)
 
 - Runs seo-crawler-cli v1.2.9 by default. Sites that cannot read `accept-language: *`
