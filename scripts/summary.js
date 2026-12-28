@@ -41,10 +41,12 @@ function renderSummary({ report, exitCode, url, failOn, threshold, stderr }) {
   // Since crawlcove-cli 1.2.7: a protected preview sends the crawler to a login page on
   // another site. That is one page checked, so it must not read as a clean site.
   const offSite = report.redirectedOffSite ? withoutQuery(report.redirectedOffSite) : null
+  // Since 1.2.10: the same, when the login page is on the site itself.
+  const signIn = report.redirectedToSignIn ? withoutQuery(report.redirectedToSignIn) : null
   // Since 1.2.9 a page that answers 401, 403, 418 or 429 is listed in `refused`, not counted as broken.
   const refused = new Set(report.refused ?? [])
   const startRefused = refused.has(report.seedUrl)
-  const status = startRefused ? (exitCode === 0 ? '⚠️ the site refused the crawler' : '❌ failed, the site refused the crawler') : exitCode === 0 ? (offSite ? '⚠️ the site was not crawled' : '✅ passed') : exitCode === 1 ? '❌ failed' : '⚠️ could not run'
+  const status = startRefused ? (exitCode === 0 ? '⚠️ the site refused the crawler' : '❌ failed, the site refused the crawler') : exitCode === 0 ? (offSite ? '⚠️ the site was not crawled' : signIn ? '⚠️ a sign-in page was checked, not the site' : '✅ passed') : exitCode === 1 ? '❌ failed' : '⚠️ could not run'
   lines.push(`## CrawlCove SEO crawl: ${status}`)
   lines.push('')
   lines.push(
@@ -67,6 +69,13 @@ function renderSummary({ report, exitCode, url, failOn, threshold, stderr }) {
     lines.push(
       `\`${report.seedUrl}\` redirects to another site, \`${offSite}\`, so only that one page was checked. ` +
         'If this is a login page, give the action an address that opens without signing in.'
+    )
+  }
+  if (signIn) {
+    lines.push('')
+    lines.push(
+      `\`${report.seedUrl}\` sent the crawler to a sign-in page, \`${signIn}\`, so the pages behind it were not checked. ` +
+        'Give the action an address that opens without signing in.'
     )
   }
   if (report.noindexHeaderEverywhere) {

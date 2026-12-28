@@ -56,6 +56,14 @@ test('a preview that redirects to a login page elsewhere is not shown as passed,
   assert.doesNotMatch(md, /secret|passed/)
 })
 
+test('a preview that redirects to its own login page is not shown as passed', () => {
+  const r = report([page({ finalUrl: 'https://acme.test/login?next=secret' })], { redirectedToSignIn: 'https://acme.test/login?next=secret' })
+  const md = renderSummary({ report: r, exitCode: 0, url: 'https://acme.test/', failOn: ALL, threshold: '1', stderr: '' })
+  assert.match(md, /^## CrawlCove SEO crawl: ⚠️ a sign-in page was checked, not the site/)
+  assert.match(md, /sent the crawler to a sign-in page, `https:\/\/acme.test\/login`, so the pages behind it were not checked/)
+  assert.doesNotMatch(md, /secret|passed/)
+})
+
 test('a failed crawl lists each dead link once, with the status it got, and the gated total', () => {
   const r = report(
     [
