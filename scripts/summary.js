@@ -41,17 +41,27 @@ function renderSummary({ report, exitCode, url, failOn, threshold, stderr }) {
   // Since crawlcove-cli 1.2.7: a protected preview sends the crawler to a login page on
   // another site. That is one page checked, so it must not read as a clean site.
   const offSite = report.redirectedOffSite ? withoutQuery(report.redirectedOffSite) : null
-  const status = exitCode === 0 ? (offSite ? '⚠️ the site was not crawled' : '✅ passed') : exitCode === 1 ? '❌ failed' : '⚠️ could not run'
+  // Since 1.2.9 a page that answers 401, 403, 418 or 429 is listed in `refused`, not counted as broken.
+  const refused = new Set(report.refused ?? [])
+  const startRefused = refused.has(report.seedUrl)
+  const status = startRefused ? (exitCode === 0 ? '⚠️ the site refused the crawler' : '❌ failed, the site refused the crawler') : exitCode === 0 ? (offSite ? '⚠️ the site was not crawled' : '✅ passed') : exitCode === 1 ? '❌ failed' : '⚠️ could not run'
   lines.push(`## CrawlCove SEO crawl: ${status}`)
   lines.push('')
   lines.push(
     `Crawled **${report.pageCount}** page${report.pageCount === 1 ? '' : 's'} from \`${report.seedUrl}\`` +
       (report.truncated ? ` (stopped at max-pages ${report.maxPages})` : '') +
       '.' +
-      (exitCode === 1
+      (exitCode === 1 && !startRefused
         ? ` The gated checks total **${gatedTotal(s, gating)}**, threshold ${threshold}.`
         : '')
   )
+  if (startRefused) {
+    lines.push('')
+    lines.push(
+      `\`${report.seedUrl}\` refused the crawler, so nothing was checked. ` +
+        'If the preview is protected, give the action an address that opens without signing in, or let the crawler through the firewall.'
+    )
+  }
   if (offSite) {
     lines.push('')
     lines.push(
@@ -81,7 +91,7 @@ function renderSummary({ report, exitCode, url, failOn, threshold, stderr }) {
   // (h1Count is null) has no title to miss.
   const failure = new Map(
     report.pages
-      .filter((p) => p.fetchError !== null || (p.statusCode !== null && p.statusCode >= 400))
+      .filter((p) => !refused.has(p.url) && (p.fetchError !== null || (p.statusCode !== null && p.statusCode >= 400)))
       .map((p) => [p.url, p.fetchError ?? `HTTP ${p.statusCode}`])
   )
   const linked = new Set()
@@ -114,6 +124,10 @@ function renderSummary({ report, exitCode, url, failOn, threshold, stderr }) {
   lines.push(...details('Missing titles', missingTitles))
   lines.push(...details('Noindex pages', noindex))
   lines.push(...details('Redirect chains', chains))
+
+  if (refused.size > 0 && !startRefused) {
+    lines.push(...details(`Refused the crawler, so not checked (${refused.size})`, [...refused].map((u) => `\`${u}\``), true))
+  }
 
   if (report.robotsIgnored) {
     lines.push('')
