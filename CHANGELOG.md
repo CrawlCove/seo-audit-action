@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.9 (2027-01-01)
+
+- Runs seo-crawler-cli v1.2.11 by default. A link the site writes to itself with `http://`, or with or
+  without `www`, is now followed, so the page behind it is checked. A site with such links may see
+  more pages checked, and faults on them, than before.
+
 ## 1.1.8 (2026-12-28)
 
 - Runs seo-crawler-cli v1.2.10 by default. A preview whose address redirects to its own login page is no
